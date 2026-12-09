@@ -1,0 +1,21 @@
+id,review_text,actual_sentiment,predicted_sentiment,confidence,prob_positive,prob_negative,prob_neutral,match,source,created_at
+1,The new laptop is incredibly fast and the display looks crisp and vibrant.,Positive,Positive,40.56,40.56,32.34,27.1,True,Sample,
+2,Delivery arrived three days late and the box was badly crushed.,Negative,Negative,51.41,22.22,51.41,26.36,True,Sample,
+3,The package was left at the front desk around noon.,Neutral,Neutral,76.98,10.18,12.84,76.98,True,Sample,
+4,Customer support was super friendly and solved my billing issue in minutes.,Positive,Positive,69.64,69.64,18.33,12.03,True,Sample,
+5,This app keeps crashing whenever I try to export a PDF.,Negative,Negative,68.41,21.88,68.41,9.71,True,Sample,
+6,The headphones work as expected for basic conference calls.,Neutral,Neutral,58.71,13.32,27.97,58.71,True,Sample,
+7,Absolutely thrilled with the build quality and comfortable ergonomics.,Positive,Positive,75.63,75.63,14.01,10.35,True,Sample,
+8,"Complete disappointment, the charger stopped working on the very first day.",Negative,Negative,47.78,20.74,47.78,31.49,True,Sample,
+9,The user guide lists the technical specifications and warranty terms.,Neutral,Neutral,61.43,22.65,15.92,61.43,True,Sample,
+10,Fantastic value for money and very easy to assemble.,Positive,Positive,69.14,69.14,23.0,7.86,True,Sample,
+11,The website checkout is confusing and charged my card twice.,Negative,Negative,56.39,18.54,56.39,25.07,True,Sample,
+12,It is an average restaurant with standard menu options and fair prices.,Neutral,Neutral,88.34,5.48,6.17,88.34,True,Sample,
+13,I am very happy with how quietly the air purifier runs overnight.,Positive,Positive,55.39,55.39,20.73,23.88,True,Sample,
+14,"Poor stitching and cheap fabric, definitely not worth the price.",Negative,Negative,75.27,13.56,75.27,11.18,True,Sample,
+15,The software update was installed automatically during the night.,Neutral,Neutral,41.07,33.04,25.89,41.07,True,Sample,
+16,"Great experience overall, the instructor explained every concept clearly.",Positive,Positive,70.31,70.31,16.43,13.25,True,Sample,
+17,Long wait times on hold and unhelpful automated replies made this frustrating.,Negative,Negative,82.05,10.88,82.05,7.07,True,Sample,
+18,Highly impressed by the battery endurance and sleek aluminum finish.,Positive,Positive,65.1,65.1,17.41,17.49,True,Sample,
+19,The customer service team was wonderful,Live Input,Positive,63.22,63.22,13.38,23.4,,Live,2026-12-09 01:27:58
+20,The service was very bad,Live Input,Negative,39.75,23.28,39.75,36.97,,Live,2026-12-09 01:28:45

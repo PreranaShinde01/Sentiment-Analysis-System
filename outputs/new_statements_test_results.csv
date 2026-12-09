@@ -1,0 +1,4 @@
+Test #,New Statement,Expected,Predicted,Confidence (%),Verified
+1,The customer service team was wonderfully helpful and the product arrived ahead of schedule!,Positive,Positive,53.05,PASS
+2,"Terrible build quality, the device stopped working after two days and support never replied.",Negative,Negative,70.34,PASS
+3,The shipment was delivered on Tuesday morning and contains the standard accessories.,Neutral,Neutral,91.87,PASS

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentiment Analysis System — AI Dashboard</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --pos: #16a34a;
+      --pos-bg: #dcfce7;
+      --neg: #dc2626;
+      --neg-bg: #fee2e2;
+      --neu: #475569;
+      --neu-bg: #e2e8f0;
+      --live: #7c3aed;
+      --live-bg: #ede9fe;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .model-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .card-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      resize: vertical;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-chip {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-chip:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--neg);
+      border: 1px solid #fecaca;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--neg-bg);
+    }
+
+    .live-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .live-result.visible {
+      display: block;
+    }
+
+    .live-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .live-saved-note {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--live-bg);
+      color: var(--live);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .prob-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prob-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-Positive {
+      background: var(--pos-bg);
+      color: var(--pos);
+    }
+
+    .badge-Negative {
+      background: var(--neg-bg);
+      color: var(--neg);
+    }
+
+    .badge-Neutral {
+      background: var(--neu-bg);
+      color: var(--neu);
+    }
+
+    .badge-pass {
+      background: var(--pos-bg);
+      color: var(--pos);
+    }
+
+    .badge-fail {
+      background: var(--neg-bg);
+      color: var(--neg);
+    }
+
+    .badge-sample {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .badge-live {
+      background: var(--live-bg);
+      color: var(--live);
+    }
+
+    .chart-wrap {
+      text-align: center;
+    }
+
+    .chart-wrap img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-pill {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      min-width: 210px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    @keyframes rowHighlight {
+      0% { background-color: #ede9fe; }
+      100% { background-color: transparent; }
+    }
+
+    .row-new {
+      animation: rowHighlight 2.2s ease-out;
+    }
+
+    .error-msg {
+      color: var(--neg);
+      font-size: 0.88rem;
+      margin-top: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Sentiment Analysis System</h1>
+        <p>Automated text classification, persistent feedback tracking, live chart updates, and verification</p>
+      </div>
+      <div class="model-pill">Model: TF-IDF + Logistic Regression</div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Tracked Statements</div>
+        <div class="kpi-value" id="kpiTotal">{{ total_reviews }}</div>
+        <div class="kpi-sub" id="kpiSubTotal">{{ sample_count }} sample + {{ live_count }} live • Sample Accuracy: {{ accuracy }}%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Positive</div>
+        <div class="kpi-value" id="kpiPosCount" style="color: var(--pos);">{{ summary_map['Positive']['Count'] }}</div>
+        <div class="kpi-sub" id="kpiPosPct">{{ summary_map['Positive']['Percentage'] }}% of dataset</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Negative</div>
+        <div class="kpi-value" id="kpiNegCount" style="color: var(--neg);">{{ summary_map['Negative']['Count'] }}</div>
+        <div class="kpi-sub" id="kpiNegPct">{{ summary_map['Negative']['Percentage'] }}% of dataset</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Neutral</div>
+        <div class="kpi-value" id="kpiNeuCount" style="color: var(--neu);">{{ summary_map['Neutral']['Count'] }}</div>
+        <div class="kpi-sub" id="kpiNeuPct">{{ summary_map['Neutral']['Percentage'] }}% of dataset</div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Live Sentiment Analyzer</div>
+            <div class="card-subtitle">Analyzes new feedback, stores it in the table below, and updates statistics &amp; charts</div>
+          </div>
+        </div>
+        <textarea id="statementInput" placeholder="Type a review or feedback statement here..."></textarea>
+        <div class="error-msg" id="predictError"></div>
+        <div class="controls-row">
+          <div class="presets">
+            <button type="button" class="btn btn-chip" onclick="fillPreset('Amazing service! Everything worked smoothly and arrived early.')">Try Positive</button>
+            <button type="button" class="btn btn-chip" onclick="fillPreset('Terrible experience, the app keeps crashing and support ignored me.')">Try Negative</button>
+            <button type="button" class="btn btn-chip" onclick="fillPreset('The package was delivered on Wednesday afternoon as scheduled.')">Try Neutral</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="analyzeBtn" onclick="analyzeStatement()">Analyze &amp; Save</button>
+        </div>
+
+        <div class="live-result" id="liveResult">
+          <div class="live-top">
+            <div>
+              <span style="font-size: 0.85rem; color: var(--muted);">Predicted Category:</span>
+              <span id="liveBadge" class="badge" style="margin-left: 6px;"></span>
+            </div>
+            <div style="font-weight: 700; font-size: 0.92rem;">
+              Confidence: <span id="liveConfidence"></span>%
+            </div>
+          </div>
+          <div class="prob-bars">
+            <div class="prob-row">
+              <span>Positive</span>
+              <div class="bar-track"><div id="barPos" class="bar-fill" style="background: var(--pos); width: 0%;"></div></div>
+              <span id="pctPos" style="text-align: right;">0%</span>
+            </div>
+            <div class="prob-row">
+              <span>Negative</span>
+              <div class="bar-track"><div id="barNeg" class="bar-fill" style="background: var(--neg); width: 0%;"></div></div>
+              <span id="pctNeg" style="text-align: right;">0%</span>
+            </div>
+            <div class="prob-row">
+              <span>Neutral</span>
+              <div class="bar-track"><div id="barNeu" class="bar-fill" style="background: var(--neu); width: 0%;"></div></div>
+              <span id="pctNeu" style="text-align: right;">0%</span>
+            </div>
+          </div>
+          <div class="live-saved-note" id="liveSavedNote"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">(d) Sentiment Distribution Chart</div>
+            <div class="card-subtitle" id="chartSubtitle">Counts and percentages across all {{ total_reviews }} tracked statements</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <img id="sentimentChartImg" src="/outputs/sentiment_chart.png?v={{ chart_version }}" alt="Sentiment Distribution Bar and Donut Chart" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">(e) Verification on 3 New Unseen Statements</div>
+          <div class="card-subtitle">Automated correctness validation against expected sentiment labels</div>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Test #</th>
+              <th>New Statement</th>
+              <th>Expected</th>
+              <th>Predicted</th>
+              <th>Confidence</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in verification %}
+            <tr>
+              <td>{{ row.test_id }}</td>
+              <td>{{ row.statement }}</td>
+              <td><span class="badge badge-{{ row.expected }}">{{ row.expected }}</span></td>
+              <td><span class="badge badge-{{ row.predicted }}">{{ row.predicted }}</span></td>
+              <td>{{ row.confidence }}%</td>
+              <td><span class="badge {{ 'badge-pass' if row.verified == 'PASS' else 'badge-fail' }}">{{ row.verified }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title" id="tableTitle">(a)–(c) Sample Reviews Classification Table ({{ total_reviews }} Statements)</div>
+          <div class="card-subtitle">Includes 18 baseline sample reviews plus all live statements analyzed above</div>
+        </div>
+        <div class="filter-bar">
+          <button type="button" class="filter-pill active" id="pillALL" data-filter="ALL" onclick="setFilter('ALL', this)">All ({{ total_reviews }})</button>
+          <button type="button" class="filter-pill" id="pillPositive" data-filter="Positive" onclick="setFilter('Positive', this)">Positive ({{ summary_map['Positive']['Count'] }})</button>
+          <button type="button" class="filter-pill" id="pillNegative" data-filter="Negative" onclick="setFilter('Negative', this)">Negative ({{ summary_map['Negative']['Count'] }})</button>
+          <button type="button" class="filter-pill" id="pillNeutral" data-filter="Neutral" onclick="setFilter('Neutral', this)">Neutral ({{ summary_map['Neutral']['Count'] }})</button>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search reviews..." oninput="applyFilters()" />
+          <button type="button" class="btn btn-danger-outline" id="resetLiveBtn" onclick="resetLiveEntries()" {% if live_count == 0 %}disabled{% endif %}>
+            Clear Live ({{ live_count }})
+          </button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table id="reviewsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Source</th>
+              <th>Review / Feedback Statement</th>
+              <th>Predicted</th>
+              <th>Confidence</th>
+              <th>Expected</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in results %}
+            <tr data-sentiment="{{ row.predicted_sentiment }}" data-source="{{ row.source }}">
+              <td>{{ row.id }}</td>
+              <td>
+                <span class="badge {{ 'badge-live' if row.source == 'Live' else 'badge-sample' }}">
+                  {{ row.source }}
+                </span>
+              </td>
+              <td>{{ row.review_text }}</td>
+              <td><span class="badge badge-{{ row.predicted_sentiment }}">{{ row.predicted_sentiment }}</span></td>
+              <td>{{ row.confidence }}%</td>
+              <td>
+                {% if row.source == 'Live' %}
+                  <span style="color: var(--muted); font-size: 0.84rem;">Live Input</span>
+                {% else %}
+                  <span class="badge badge-{{ row.actual_sentiment }}">{{ row.actual_sentiment }}</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if row.source == 'Live' %}
+                  <span class="badge badge-live" title="{{ row.created_at }}">Tracked</span>
+                {% else %}
+                  <span class="badge {{ 'badge-pass' if row.match else 'badge-fail' }}">{{ 'Correct' if row.match else 'Mismatch' }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let activeSentiment = "ALL";
+    const SAMPLE_ACCURACY = {{ accuracy }};
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function fillPreset(text) {
+      document.getElementById("statementInput").value = text;
+      analyzeStatement();
+    }
+
+    function updateDashboardMetrics(data) {
+      const sm = data.summary_map;
+      document.getElementById("kpiTotal").textContent = data.total_reviews;
+      document.getElementById("kpiSubTotal").textContent =
+        `${data.sample_count} sample + ${data.live_count} live • Sample Accuracy: ${SAMPLE_ACCURACY}%`;
+
+      document.getElementById("kpiPosCount").textContent = sm.Positive.Count;
+      document.getElementById("kpiPosPct").textContent = `${sm.Positive.Percentage}% of dataset`;
+      document.getElementById("kpiNegCount").textContent = sm.Negative.Count;
+      document.getElementById("kpiNegPct").textContent = `${sm.Negative.Percentage}% of dataset`;
+      document.getElementById("kpiNeuCount").textContent = sm.Neutral.Count;
+      document.getElementById("kpiNeuPct").textContent = `${sm.Neutral.Percentage}% of dataset`;
+
+      document.getElementById("tableTitle").textContent =
+        `(a)–(c) Sample Reviews Classification Table (${data.total_reviews} Statements)`;
+      document.getElementById("chartSubtitle").textContent =
+        `Counts and percentages across all ${data.total_reviews} tracked statements`;
+
+      document.getElementById("pillALL").textContent = `All (${data.total_reviews})`;
+      document.getElementById("pillPositive").textContent = `Positive (${sm.Positive.Count})`;
+      document.getElementById("pillNegative").textContent = `Negative (${sm.Negative.Count})`;
+      document.getElementById("pillNeutral").textContent = `Neutral (${sm.Neutral.Count})`;
+
+      const resetBtn = document.getElementById("resetLiveBtn");
+      resetBtn.textContent = `Clear Live (${data.live_count})`;
+      resetBtn.disabled = data.live_count === 0;
+
+      if (data.chart_url) {
+        document.getElementById("sentimentChartImg").src = data.chart_url;
+      }
+    }
+
+    function appendLiveRow(entry) {
+      const tbody = document.querySelector("#reviewsTable tbody");
+      const tr = document.createElement("tr");
+      tr.setAttribute("data-sentiment", entry.predicted_sentiment);
+      tr.setAttribute("data-source", "Live");
+      tr.classList.add("row-new");
+
+      tr.innerHTML = `
+        <td>${escapeHtml(String(entry.id))}</td>
+        <td><span class="badge badge-live">Live</span></td>
+        <td>${escapeHtml(entry.review_text)}</td>
+        <td><span class="badge badge-${escapeHtml(entry.predicted_sentiment)}">${escapeHtml(entry.predicted_sentiment)}</span></td>
+        <td>${escapeHtml(String(entry.confidence))}%</td>
+        <td><span style="color: var(--muted); font-size: 0.84rem;">Live Input</span></td>
+        <td><span class="badge badge-live" title="${escapeHtml(entry.created_at || '')}">Tracked</span></td>
+      `;
+      tbody.appendChild(tr);
+      applyFilters();
+    }
+
+    async function analyzeStatement() {
+      const input = document.getElementById("statementInput");
+      const errorBox = document.getElementById("predictError");
+      const resultBox = document.getElementById("liveResult");
+      const savedNote = document.getElementById("liveSavedNote");
+      const btn = document.getElementById("analyzeBtn");
+      const text = input.value.trim();
+
+      errorBox.style.display = "none";
+      if (!text) {
+        errorBox.textContent = "Please enter a statement to classify.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Analyzing...";
+      try {
+        const resp = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error || "Prediction failed.");
+        }
+
+        const badge = document.getElementById("liveBadge");
+        badge.textContent = data.predicted_sentiment;
+        badge.className = "badge badge-" + data.predicted_sentiment;
+
+        document.getElementById("liveConfidence").textContent = data.confidence.toFixed(2);
+        document.getElementById("barPos").style.width = data.prob_positive + "%";
+        document.getElementById("pctPos").textContent = data.prob_positive.toFixed(1) + "%";
+        document.getElementById("barNeg").style.width = data.prob_negative + "%";
+        document.getElementById("pctNeg").textContent = data.prob_negative.toFixed(1) + "%";
+        document.getElementById("barNeu").style.width = data.prob_neutral + "%";
+        document.getElementById("pctNeu").textContent = data.prob_neutral.toFixed(1) + "%";
+
+        savedNote.textContent =
+          `Saved as ID #${data.entry.id} — added to the classification table and updated summary statistics & chart.`;
+
+        resultBox.classList.add("visible");
+
+        appendLiveRow(data.entry);
+        updateDashboardMetrics(data);
+      } catch (err) {
+        const msg = (err && err.message === "Failed to fetch")
+          ? "Cannot reach the Sentiment Analysis server at http://127.0.0.1:5000. Please make sure run_web.bat is running."
+          : (err && err.message ? err.message : "Prediction failed.");
+        errorBox.textContent = msg;
+        errorBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyze & Save";
+      }
+    }
+
+    document.getElementById("statementInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        analyzeStatement();
+      }
+    });
+
+    async function resetLiveEntries() {
+      const btn = document.getElementById("resetLiveBtn");
+      btn.disabled = true;
+      try {
+        const resp = await fetch("/api/reset-live", { method: "POST" });
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error || "Reset failed.");
+        }
+        document.querySelectorAll('#reviewsTable tbody tr[data-source="Live"]').forEach(row => row.remove());
+        document.getElementById("liveResult").classList.remove("visible");
+        updateDashboardMetrics(data);
+        applyFilters();
+      } catch (err) {
+        const errorBox = document.getElementById("predictError");
+        errorBox.textContent = err.message;
+        errorBox.style.display = "block";
+      }
+    }
+
+    function setFilter(sentiment, el) {
+      activeSentiment = sentiment;
+      document.querySelectorAll(".filter-pill").forEach(pill => pill.classList.remove("active"));
+      el.classList.add("active");
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const rows = document.querySelectorAll("#reviewsTable tbody tr");
+      rows.forEach(row => {
+        const rowSentiment = row.getAttribute("data-sentiment");
+        const rowText = row.textContent.toLowerCase();
+        const matchesSentiment = activeSentiment === "ALL" || rowSentiment === activeSentiment;
+        const matchesQuery = !query || rowText.includes(query);
+        row.style.display = matchesSentiment && matchesQuery ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

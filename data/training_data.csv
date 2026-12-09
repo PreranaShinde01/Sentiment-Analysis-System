@@ -1,0 +1,154 @@
+text,sentiment
+"The product works wonderfully and exceeded all my expectations.",Positive
+"Absolutely love this service, the staff was friendly and helpful.",Positive
+"Fast delivery, great packaging, and amazing build quality.",Positive
+"This application is super intuitive and saves me hours every week.",Positive
+"Best purchase I have made all year, highly recommended to everyone.",Positive
+"Customer support resolved my issue quickly and politely.",Positive
+"The interface is clean, responsive, and a pleasure to use.",Positive
+"Outstanding performance and fantastic value for the price.",Positive
+"Very satisfied with the results, everything runs smoothly.",Positive
+"A truly reliable tool with impressive features and great design.",Positive
+"The workshop was engaging, informative, and well organized.",Positive
+"Delicious food, cozy atmosphere, and attentive waiters.",Positive
+"Upgrade went seamlessly and the new dashboard looks awesome.",Positive
+"I am delighted with how durable and comfortable these shoes are.",Positive
+"Prompt response from the team and a very pleasant experience overall.",Positive
+"Excellent quality, arrived early, and works straight out of the box.",Positive
+"Really impressed by the accuracy and speed of this system.",Positive
+"Great customer care and transparent communication throughout.",Positive
+"Everything about this hotel stay was wonderful and relaxing.",Positive
+"Superb craftsmanship and thoughtful attention to detail.",Positive
+"I would definitely buy from this store again, five stars.",Positive
+"The course materials are clear, practical, and easy to follow.",Positive
+"Battery life is phenomenal and charges remarkably fast.",Positive
+"Helpful documentation and effortless setup process.",Positive
+"Loved the sleek finish and sturdy feel of the device.",Positive
+"The update fixed all previous bugs and boosted performance.",Positive
+"Such a positive experience from ordering right through delivery.",Positive
+"Top-notch quality and unbeatable price compared to competitors.",Positive
+"Highly efficient workflow and zero crashes during heavy use.",Positive
+"Thank you for the awesome support and quick turnaround.",Positive
+"Smooth checkout process and instant email confirmation.",Positive
+"Very happy with the crisp sound and comfortable fit.",Positive
+"The instructor was knowledgeable, patient, and inspiring.",Positive
+"Amazing reliability, it has worked flawlessly for months.",Positive
+"The team went above and beyond to accommodate our request.",Positive
+"Clean design, quiet operation, and energy efficient.",Positive
+"Every feature feels well thought out and easy to use.",Positive
+"Brilliant software that makes daily reporting effortless.",Positive
+"Friendly agent solved my account problem on the first call.",Positive
+"Great selection, reasonable prices, and speedy shipping.",Positive
+"Exceeded expectations in both speed and visual clarity.",Positive
+"Super comfortable seating and spotless facilities.",Positive
+"Easy installation and instant connection without any hassle.",Positive
+"Truly appreciate the helpful advice and warm hospitality.",Positive
+"Solid construction and dependable performance every single day.",Positive
+"The tutorial explained complex topics in a very clear way.",Positive
+"Wonderful gift idea, my family loved it right away.",Positive
+"Responsive web app with zero lag and clean navigation.",Positive
+"Consistent quality and trustworthy customer service.",Positive
+"Delighted with this upgrade, worth every single penny.",Positive
+"Terrible experience, the item arrived broken and unusable.",Negative
+"Customer service was rude and never answered my emails.",Negative
+"Complete waste of money, stopped working after two days.",Negative
+"The app crashes constantly and loses all my unsaved work.",Negative
+"Very disappointed with the poor quality and cheap materials.",Negative
+"Shipping was delayed by two weeks with no updates at all.",Negative
+"Hard to navigate, confusing layout, and extremely slow loading times.",Negative
+"Would not recommend this to anyone, total letdown.",Negative
+"The battery drains rapidly and the device overheats.",Negative
+"Awful support team, they ignored my refund request for weeks.",Negative
+"Overpriced for what you get and full of annoying glitches.",Negative
+"Worst purchase ever, nothing worked as advertised.",Negative
+"The instructions were unclear and missing critical steps.",Negative
+"Food arrived cold and tasted stale, never ordering again.",Negative
+"Broken promise on delivery time and damaged packaging.",Negative
+"Extremely frustrating setup and constant connection drops.",Negative
+"Subpar performance and noisy fan even when idle.",Negative
+"I regret buying this product, it feels flimsy and unreliable.",Negative
+"Unacceptable delays and zero accountability from management.",Negative
+"The software freezes every few minutes and lags terribly.",Negative
+"Poor value, defective parts, and difficult return process.",Negative
+"Audio quality is muffled and the microphone barely works.",Negative
+"Completely dissatisfied with the misleading product description.",Negative
+"Horrible hotel room, dirty sheets and loud street noise.",Negative
+"The latest update broke essential features and slowed everything down.",Negative
+"Not worth the price at all, very bad experience overall.",Negative
+"Rude staff and long wait times ruined our entire evening.",Negative
+"Defective unit out of the box and no replacement available.",Negative
+"Annoying popups and buggy checkout made ordering impossible.",Negative
+"The material tore immediately and stitching looks sloppy.",Negative
+"Program keeps crashing whenever I open a large file.",Negative
+"Billing error charged my account twice and nobody fixed it.",Negative
+"Confusing menu options and frequent error messages.",Negative
+"Very frustrating wait on hold with useless automated responses.",Negative
+"The parcel came late and the outer carton was torn open.",Negative
+"Cheap plastic parts that snap under light pressure.",Negative
+"Failed to sync my data and deleted recent changes.",Negative
+"Unresponsive support chat that disconnected three times.",Negative
+"Poorly organized lecture with confusing slides and errors.",Negative
+"The screen flickers constantly and hurts my eyes.",Negative
+"Disappointing taste, overly salty, and lukewarm service.",Negative
+"Missing screws in the box made assembly impossible.",Negative
+"Slow refund processing and unhelpful store policies.",Negative
+"Terrible mobile app that freezes during payment.",Negative
+"The device makes a loud buzzing sound and shuts off randomly.",Negative
+"Waste of time, the tool fails to export basic reports.",Negative
+"Not reliable at all, disconnected right in the middle of a call.",Negative
+"Damaged item and zero compensation offered by the seller.",Negative
+"Mediocre and frustrating, definitely avoid this vendor.",Negative
+"Horrible ergonomics and stiff buttons that barely register.",Negative
+"The package arrived on Wednesday afternoon as scheduled.",Neutral
+"The product is okay, nothing special but gets the job done.",Neutral
+"I used the software for an hour to complete the basic setup.",Neutral
+"The color matches the photo on the website.",Neutral
+"Average experience overall, neither impressive nor terrible.",Neutral
+"The store is located near the main train station.",Neutral
+"It works as described in the manual, fairly standard quality.",Neutral
+"Delivery took four business days which is the normal timeframe.",Neutral
+"The meeting covered quarterly updates and upcoming deadlines.",Neutral
+"The interface has standard buttons and a basic settings menu.",Neutral
+"Some features are useful while others feel unnecessary.",Neutral
+"It is an acceptable option for everyday basic tasks.",Neutral
+"The price is about the same as similar brands on the market.",Neutral
+"Received the order yesterday and checked the contents.",Neutral
+"The movie was decent, with a predictable plot and fair acting.",Neutral
+"Support replied with a link to the standard FAQ page.",Neutral
+"Nothing stood out either way, just an ordinary service.",Neutral
+"The device weighs around two hundred grams and uses USB-C.",Neutral
+"Performance is moderate and meets the minimum requirements.",Neutral
+"I attended the session and took notes on the main points.",Neutral
+"The room was clean enough, though quite plain and small.",Neutral
+"Battery lasts an average amount of time under regular usage.",Neutral
+"The report summarizes the monthly sales figures for April.",Neutral
+"Packaging was plain cardboard with standard bubble wrap inside.",Neutral
+"It functions fine for simple tasks, nothing extraordinary.",Neutral
+"The food was edible and portions were typical for the price.",Neutral
+"Installation required restarting the computer once.",Neutral
+"Quality is reasonable given the mid-range price point.",Neutral
+"We received the invoice and forwarded it to accounting.",Neutral
+"An ordinary product that performs adequately without surprises.",Neutral
+"The shipment includes a power cable and a printed manual.",Neutral
+"Customer service operates Monday through Friday from nine to five.",Neutral
+"The update changed the icon layout slightly without new tools.",Neutral
+"It fits standard desk dimensions and has a matte gray finish.",Neutral
+"The workshop lasted ninety minutes with a short break midway.",Neutral
+"Orders placed after noon are processed on the following business day.",Neutral
+"The application supports exporting files in common formats.",Neutral
+"Sound output is moderate and suitable for a quiet office.",Neutral
+"The menu offers typical lunch dishes and standard beverages.",Neutral
+"Registration takes about five minutes using an email address.",Neutral
+"The fabric thickness is standard for a regular cotton shirt.",Neutral
+"System maintenance is scheduled for Sunday morning at two.",Neutral
+"The warranty covers hardware defects for twelve months.",Neutral
+"We compared three vendors before choosing the standard tier.",Neutral
+"The parcel was signed for by reception at ten in the morning.",Neutral
+"It runs on both desktop and mobile browsers without extra plugins.",Neutral
+"The document contains twelve pages of technical diagrams.",Neutral
+"Pricing depends on the selected storage plan and region.",Neutral
+"The survey asks ten multiple choice questions about usage.",Neutral
+"Standard delivery uses ground courier service across all zones.",Neutral
+"The order arrived at three o'clock in the afternoon.",Neutral
+"The shipment arrived on schedule at 2 PM today.",Neutral
+"A confirmation email was sent after the payment cleared.",Neutral

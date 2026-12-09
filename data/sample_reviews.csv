@@ -1,0 +1,19 @@
+id,review_text,actual_sentiment
+1,"The new laptop is incredibly fast and the display looks crisp and vibrant.",Positive
+2,"Delivery arrived three days late and the box was badly crushed.",Negative
+3,"The package was left at the front desk around noon.",Neutral
+4,"Customer support was super friendly and solved my billing issue in minutes.",Positive
+5,"This app keeps crashing whenever I try to export a PDF.",Negative
+6,"The headphones work as expected for basic conference calls.",Neutral
+7,"Absolutely thrilled with the build quality and comfortable ergonomics.",Positive
+8,"Complete disappointment, the charger stopped working on the very first day.",Negative
+9,"The user guide lists the technical specifications and warranty terms.",Neutral
+10,"Fantastic value for money and very easy to assemble.",Positive
+11,"The website checkout is confusing and charged my card twice.",Negative
+12,"It is an average restaurant with standard menu options and fair prices.",Neutral
+13,"I am very happy with how quietly the air purifier runs overnight.",Positive
+14,"Poor stitching and cheap fabric, definitely not worth the price.",Negative
+15,"The software update was installed automatically during the night.",Neutral
+16,"Great experience overall, the instructor explained every concept clearly.",Positive
+17,"Long wait times on hold and unhelpful automated replies made this frustrating.",Negative
+18,"Highly impressed by the battery endurance and sleek aluminum finish.",Positive
